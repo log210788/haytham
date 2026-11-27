@@ -12,9 +12,11 @@
 
 Access the interactive study portals directly on GitHub Pages:
 
-| Portal | Date | Primary Themes & Scientific Discussions | Access Link |
+| Portal | Date | Primary Themes & Discussions | Access Link |
 | :--- | :--- | :--- | :--- |
-| **Lesson Notes (Latest)** | **24 October 2026** | **King Chulalongkorn Memorial Day (วันปิยมหาราช) & Tropical Pith Helmets, Richard Dawkins' Evolutionary Memes & Digital Gatekeepers, The Brain's Pain Paradox & Awake Craniotomies, Dura Mater Traction & Headaches, Gastric Emptying Kinetics & Alcohol Absorption, Munich Work-Life Equilibrium, UCLA Fundamental vs Applied Research, Fiber Optic Refractive Cladding.** | [**Launch Lesson Notes (index.html)**](./index.html) • [Direct Link](./lesson_10-24-2026.html) |
+| **Lesson Notes (Latest)** | **20 November 2026** | **Manifest Destiny & Westward Expansion, Trail of Tears & Seminole History, Media Literacy & Middle East Parallels, Sinai Demilitarized Zones, and Al Ezz Dekheila Steel Port Logistics.** | [**Launch Lesson Notes (index.html)**](./index.html) • [Direct Link](./lesson_11-20-2026.html) |
+| **Speaking Upgrade Guide** | **10 November 2026** | **Targeted Fluency Polishes, Filler Reduction, and Natural Phrasing Upgrades.** | [**Launch Speaking Guide**](./speaking_upgrades.html) |
+| **Lesson Notes (Archive)** | **24 October 2026** | **King Chulalongkorn Memorial Day (วันปิยมหาราช) & Tropical Pith Helmets, Richard Dawkins' Evolutionary Memes & Digital Gatekeepers, The Brain's Pain Paradox & Awake Craniotomies, Dura Mater Traction & Headaches, Gastric Emptying Kinetics & Alcohol Absorption, Munich Work-Life Equilibrium, UCLA Fundamental vs Applied Research, Fiber Optic Refractive Cladding.** | [**Direct Link**](./lesson_10-24-2026.html) |
 | **Pre-Lesson Studio** | **20 October 2026** | **Napoleon Bonaparte & The 167 French Savants (1798), The Decipherment of the Rosetta Stone, Khufu's King's Chamber, Modern Cosmic-Ray Scans & The Lost Ahramat Nile Branch.** | [**Launch Napoleon Guide**](./pre_lesson_pyramids.html) • [Notes (Markdown)](./napoleon_pyramid_notes.md) |
 
 ---
