@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haytham's English Studio | Space Race 2.0: Who Owns the Moon?</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Tooltips -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #f5f3fa;
+      --bg-card: #ffffff;
+      --bg-subcard: #f2eff9;
+      --bg-callout: #ede9fe;
+      --border-main: #d4cde8;
+      --border-strong: #8b5cf6;
+      --text-primary: #1e1b2e;
+      --text-secondary: #433c59;
+      --accent-primary: #5b21b6;
+      --accent-bg: #ede9fe;
+      --accent-text: #4c1d95;
+      --tab-inactive-bg: #e6e1f2;
+      --tab-inactive-text: #2e2646;
+      --tab-active-bg: #5b21b6;
+      --tab-active-text: #ffffff;
+    }
+
+    body.night-mode {
+      --bg-page: #0b0d17;
+      --bg-card: #15192b;
+      --bg-subcard: #1d2238;
+      --bg-callout: #231f42;
+      --border-main: #2e3554;
+      --border-strong: #7c3aed;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --accent-primary: #a78bfa;
+      --accent-bg: #2e1065;
+      --accent-text: #ddd6fe;
+      --tab-inactive-bg: #1e243b;
+      --tab-inactive-text: #e2e8f0;
+      --tab-active-bg: #6d28d9;
+      --tab-active-text: #ffffff;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+    }
+
+    .subcard-surface {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-main);
+    }
+
+    .callout-surface {
+      background-color: var(--bg-callout);
+      border: 1px solid var(--border-strong);
+    }
+
+    .vocab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.05rem 0.4rem;
+      border-radius: 0.375rem;
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 2px dotted var(--accent-primary);
+      transition: transform 0.12s ease;
+    }
+
+    .vocab-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn {
+      background-color: var(--tab-inactive-bg);
+      color: var(--tab-inactive-text);
+      border: 1px solid var(--border-main);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--tab-active-bg);
+      color: var(--tab-active-text);
+      border-color: var(--tab-active-bg);
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.22);
+    }
+
+    .tippy-box[data-theme~='space-study'] {
+      background-color: #15192b;
+      color: #f1f5f9;
+      border: 1px solid #a78bfa;
+      border-radius: 0.75rem;
+      padding: 0.35rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .tippy-box[data-theme~='space-study'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #15192b;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-200 selection:text-violet-950">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-main);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shadow-sm" style="background-color: var(--accent-primary);">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-primary);">Haytham's Pre-Lesson Brief &bull; 5-Min Read</p>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold leading-tight">Space Race 2.0: Who Owns the Moon?</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" onclick="toggleNightMode()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1.5 cursor-pointer" style="background-color: var(--bg-card); border-color: var(--border-main); color: var(--text-primary);">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+          <span id="theme-label">Cosmic Night</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Quick Welcome Banner -->
+    <section class="callout-surface rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background-color: var(--accent-bg); color: var(--accent-text);">
+          <i class="fa-regular fa-clock"></i> Busy-Schedule Friendly &bull; 5 Minutes
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Customs Forms, Space Junk &amp; A $10 Quintillion Asteroid</h2>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          Something completely new and out of this world! Explore why Apollo 11 astronauts had to clear US Customs, how countries are racing for Moon ice, and what happens if someone mines a giant iron asteroid. <strong>Hover or tap any highlighted word</strong> to hear it and see the Arabic meaning.
+        </p>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2" role="tablist">
+      <button onclick="switchTab('brief')" id="tab-brief" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-book-open"></i> 1. 5-Minute Brief
+      </button>
+      <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-layer-group"></i> 2. Key Vocabulary (12)
+      </button>
+      <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> 3. Grammar &amp; Quiz
+      </button>
+      <button onclick="switchTab('questions')" id="tab-questions" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-comments"></i> 4. Lesson Questions
+      </button>
+    </nav>
+
+    <!-- TAB 1: 5-Minute Brief -->
+    <section id="panel-brief" class="space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card A -->
+        <article class="card-surface rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md" style="background-color: var(--accent-bg); color: var(--accent-text);">SPACE LAW</span>
+            <i class="fa-solid fa-scale-balanced text-lg" style="color: var(--accent-primary);"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold">Apollo 11 &amp; The Legal Loophole</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            In 1969, Apollo 11 astronauts actually signed a US Customs form (<em>"Flight from: Moon; Cargo: Moon rock"</em>) and spent 21 days in <span class="vocab-pill" data-vkey="quarantine">quarantine</span>.
+          </p>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            The 1967 Outer Space Treaty says no country has <span class="vocab-pill" data-vkey="jurisdiction">jurisdiction</span> to own the Moon. Yet a legal <span class="vocab-pill" data-vkey="loophole">loophole</span> may let companies <span class="vocab-pill" data-vkey="extract">extract</span> and sell lunar water ice once dug up!
+          </p>
+        </article>
+
+        <!-- Card B -->
+        <article class="card-surface rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md" style="background-color: var(--accent-bg); color: var(--accent-text);">NEW PLAYERS</span>
+            <i class="fa-solid fa-moon text-lg" style="color: var(--accent-primary);"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold">India, China &amp; Reusable Rockets</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Dark craters at the Moon's South Pole hold frozen water—fuel for Mars! India hit a historic <span class="vocab-pill" data-vkey="milestone">milestone</span> landing there for ~$75M (cheaper than the movie <em>Interstellar</em>), while China sampled the Moon's far side.
+          </p>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Meanwhile, private <span class="vocab-pill" data-vkey="reusable">reusable</span> rockets have turned the cosmic <span class="vocab-pill" data-vkey="frontier">frontier</span> into a commercial race, sparking fears of a space <span class="vocab-pill" data-vkey="monopoly">monopoly</span>.
+          </p>
+        </article>
+
+        <!-- Card C -->
+        <article class="card-surface rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md" style="background-color: var(--accent-bg); color: var(--accent-text);">JUNK &amp; METALS</span>
+            <i class="fa-solid fa-meteor text-lg" style="color: var(--accent-primary);"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold">Space Junk &amp; Iron Asteroids</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Over 170 million pieces of <span class="vocab-pill" data-vkey="debris">debris</span> orbit Earth at 28,000 km/h—a 1-cm bolt hits like a hand grenade! One <span class="vocab-pill" data-vkey="chain-reaction">chain reaction</span> (<em>Kessler Syndrome</em>) could trap us on Earth.
+          </p>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Also, NASA is studying Asteroid 16 Psyche—an iron-nickel world worth a <span class="vocab-pill" data-vkey="theoretical">theoretical</span> <strong>$10 quintillion</strong>, raising questions about Earth's <span class="vocab-pill" data-vkey="priority">priorities</span>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Quick Key Numbers Bar -->
+      <div class="subcard-surface rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+        <div>
+          <p class="font-mono text-2xl font-bold" style="color: var(--accent-primary);">1967</p>
+          <p class="text-xs font-medium" style="color: var(--text-secondary);">Outer Space Treaty signed</p>
+        </div>
+        <div>
+          <p class="font-mono text-2xl font-bold" style="color: var(--accent-primary);">~$75M</p>
+          <p class="text-xs font-medium" style="color: var(--text-secondary);">India's Moon landing budget</p>
+        </div>
+        <div>
+          <p class="font-mono text-2xl font-bold" style="color: var(--accent-primary);">28,000 km/h</p>
+          <p class="text-xs font-medium" style="color: var(--text-secondary);">Speed of orbital space junk</p>
+        </div>
+        <div>
+          <p class="font-mono text-2xl font-bold" style="color: var(--accent-primary);">$10 Quintillion</p>
+          <p class="text-xs font-medium" style="color: var(--text-secondary);">Est. metal value of 16 Psyche</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Key Vocabulary -->
+    <section id="panel-vocab" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm" style="color: var(--text-secondary);">Click the speaker icon on any card to hear natural British pronunciation.</p>
+        <input id="vocab-search" type="text" oninput="renderVocabCards()" placeholder="Filter vocabulary or Arabic..." class="px-3.5 py-2 rounded-xl text-sm border outline-none w-full sm:w-64" style="background-color: var(--bg-card); border-color: var(--border-main); color: var(--text-primary);" />
+      </div>
+      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: Grammar Boost & Quick Quiz -->
+    <section id="panel-grammar" class="hidden space-y-6">
+      <div class="card-surface rounded-2xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl font-bold">Grammar Boost: Speculating &amp; Debating Priorities</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="subcard-surface rounded-xl p-4 space-y-2">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background-color: var(--accent-bg); color: var(--accent-text);">2nd Conditional (What-if)</span>
+            <p class="text-xs font-mono" style="color: var(--text-secondary);">If + Past Simple, ... would + Verb</p>
+            <p class="text-sm leading-relaxed">"If a company <strong>mined</strong> an iron asteroid, metal prices on Earth <strong>would collapse</strong>."</p>
+          </div>
+          <div class="subcard-surface rounded-xl p-4 space-y-2">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background-color: var(--accent-bg); color: var(--accent-text);">Debating Priorities</span>
+            <p class="text-xs font-mono" style="color: var(--text-secondary);">Wouldn't it be better to...?</p>
+            <p class="text-sm leading-relaxed">"<strong>Wouldn't it be better to</strong> solve clean energy on Earth before colonizing Mars?"</p>
+          </div>
+          <div class="subcard-surface rounded-xl p-4 space-y-2">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background-color: var(--accent-bg); color: var(--accent-text);">Expressing Surprise</span>
+            <p class="text-xs font-mono" style="color: var(--text-secondary);">Believe it or not, ...</p>
+            <p class="text-sm leading-relaxed">"<strong>Believe it or not</strong>, India reached the Moon for less than the cost of a Hollywood film."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Question Quick Check -->
+      <div class="card-surface rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-serif text-2xl font-bold">2-Minute Quick Check</h3>
+          <span id="quiz-score" class="font-mono text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--accent-bg); color: var(--accent-text);">Score: 0 / 4</span>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Conversation Questions -->
+    <section id="panel-questions" class="hidden space-y-4">
+      <div class="card-surface rounded-2xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl font-bold">What We'll Talk About in Our Lesson</h3>
+        <p class="text-sm" style="color: var(--text-secondary);">No need to prepare written answers—just pick 1 or 2 that catch your eye!</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="questions-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const VOCAB_LIST = [
+      { key: "jurisdiction", word: "jurisdiction", ipa: "/ˌdʒʊə.rɪsˈdɪk.ʃən/", pos: "noun", ar: "ولاية قضائية / سلطة قانونية", def: "Official legal authority over a territory or activity.", ex: "No single nation has legal jurisdiction over the Moon's surface." },
+      { key: "loophole", word: "loophole", ipa: "/ˈluːp.həʊl/", pos: "noun", ar: "ثغرة قانونية", def: "An ambiguity in a law that lets someone bypass its original intent.", ex: "Mining firms are looking for a loophole in the 1967 Outer Space Treaty." },
+      { key: "extract", word: "extract", ipa: "/ɪkˈstrækt/", pos: "verb", ar: "يستخرج", def: "To remove or take out a natural resource from the ground.", ex: "Future lunar bases hope to extract water ice from polar craters." },
+      { key: "reusable", word: "reusable", ipa: "/ˌriːˈjuː.zə.bəl/", pos: "adj.", ar: "قابل لإعادة الاستخدام", def: "Able to be used again instead of thrown away after one flight.", ex: "Reusable rockets dramatically cut the cost of reaching orbit." },
+      { key: "debris", word: "debris", ipa: "/ˈdeb.riː/", pos: "noun", ar: "حطام / مخلفات", def: "Scattered broken pieces or junk left behind.", ex: "Even a tiny fleck of orbital debris can shatter a solar panel." },
+      { key: "chain-reaction", word: "chain reaction", ipa: "/tʃeɪn riˈæk.ʃən/", pos: "noun", ar: "تفاعل متسلسل", def: "A series of events where each one triggers the next.", ex: "Kessler Syndrome describes a chain reaction of satellite collisions." },
+      { key: "quarantine", word: "quarantine", ipa: "/ˈkwɒr.ən.tiːn/", pos: "noun/verb", ar: "حجر صحي", def: "Isolating people or objects to prevent possible contamination.", ex: "Apollo 11 astronauts spent 21 days in quarantine after returning." },
+      { key: "theoretical", word: "theoretical", ipa: "/ˌθɪəˈret.ɪ.kəl/", pos: "adj.", ar: "نظري", def: "Based on theory or calculation rather than real-world testing.", ex: "An asteroid's quintillion-dollar price tag is purely theoretical." },
+      { key: "frontier", word: "frontier", ipa: "/frʌnˈtɪər/", pos: "noun", ar: "حدود / آفاق جديدة", def: "The outer edge of explored territory or human knowledge.", ex: "Deep space is often compared to the Wild West frontier." },
+      { key: "monopoly", word: "monopoly", ipa: "/məˈnɒp.ə.li/", pos: "noun", ar: "احتكار", def: "Exclusive control of a resource, market, or territory by one party.", ex: "Nations worry about one company gaining a monopoly on Moon sites." },
+      { key: "priority", word: "priority", ipa: "/praɪˈɒr.ə.ti/", pos: "noun", ar: "أولوية", def: "Something regarded as more important than other things.", ex: "Critics ask if Mars is a sensible priority when Earth faces urgent crises." },
+      { key: "milestone", word: "milestone", ipa: "/ˈmaɪl.stəʊn/", pos: "noun", ar: "إنجاز فارق / محطة تاريخية", def: "A significant event marking an important stage in progress.", ex: "Landing near the lunar South Pole was a major milestone for India." }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: "What did Apollo 11 astronauts famously have to fill out upon returning to Earth in 1969?",
+        opts: ["A space parking ticket", "A real US Customs declaration form", "A Moon property deed"],
+        ans: 1
+      },
+      {
+        q: "Why are countries racing specifically for the Moon's South Pole?",
+        opts: [
+          "It has frozen water ice that can be turned into oxygen and rocket fuel",
+          "It is the warmest part of the Moon",
+          "It is closest to Earth's equator"
+        ],
+        ans: 0
+      },
+      {
+        q: "What is 'Kessler Syndrome'?",
+        opts: [
+          "A new type of reusable rocket engine",
+          "A chain reaction of space junk collisions that could trap us on Earth",
+          "A tax on asteroid mining"
+        ],
+        ans: 1
+      },
+      {
+        q: "Complete the 2nd Conditional: 'If a firm mined a giant iron asteroid, Earth's metal prices ____.'",
+        opts: ["will collapse", "collapsed", "would collapse"],
+        ans: 2
+      }
+    ];
+
+    const LESSON_QUESTIONS = [
+      { tag: "Warm-Up", q: "Out of the Apollo 11 customs form, India's $75M Moon landing, and the $10 quintillion asteroid—which fact surprised you most?" },
+      { tag: "Space Law", q: "If a country or company builds the first base at the Moon's South Pole, should they own the land around it—or should space stay public?" },
+      { tag: "Billionaires", q: "Is it good that private companies like SpaceX are leading space exploration, or is space too important to leave to billionaires?" },
+      { tag: "Metal Markets", q: "Imagine someone actually brought back a mountain of pure iron and nickel from space. How would that disrupt Earth's economy and steelmakers?" },
+      { tag: "Space Junk", q: "Should countries or companies that launch satellites pay a 'clean-up tax' if they leave dead debris in orbit?" },
+      { tag: "Fun Closer", q: "If you were offered a guaranteed safe, free 1-week trip to a Moon hotel—would you go, or keep both feet on Earth?" }
+    ];
+
+    let quizScore = 0;
+    const answeredSet = new Set();
+
+    function speakText(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) { console.error(e); }
+    }
+
+    function toggleNightMode() {
+      const isNight = document.body.classList.toggle('night-mode');
+      document.getElementById('theme-icon').className = isNight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      document.getElementById('theme-label').textContent = isNight ? 'Daylight Mode' : 'Cosmic Night';
+    }
+
+    function switchTab(tabName) {
+      ['brief', 'vocab', 'grammar', 'questions'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+      });
+    }
+
+    function renderVocabCards() {
+      const query = (document.getElementById('vocab-search').value || '').toLowerCase().trim();
+      const grid = document.getElementById('vocab-grid');
+      const filtered = VOCAB_LIST.filter(v =>
+        !query ||
+        v.word.toLowerCase().includes(query) ||
+        v.def.toLowerCase().includes(query) ||
+        v.ar.includes(query)
+      );
+
+      grid.innerHTML = filtered.map(v => `
+        <div class="card-surface rounded-2xl p-5 space-y-2.5 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="font-serif text-2xl font-bold">${v.word} <span class="text-xs font-mono font-normal opacity-75">(${v.pos})</span></h4>
+              <p class="font-mono text-xs" style="color: var(--accent-primary);">${v.ipa} &bull; <span dir="rtl" class="font-sans font-semibold">${v.ar}</span></p>
+            </div>
+            <button onclick="speakText('${v.word.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer border" style="background-color: var(--bg-subcard); border-color: var(--border-main); color: var(--accent-primary);" title="Listen">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${v.def}</p>
+          <p class="text-xs italic p-2.5 rounded-xl" style="background-color: var(--bg-subcard); color: var(--text-primary);">"${v.ex}"</p>
+        </div>
+      `).join('');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_DATA.map((item, idx) => `
+        <div class="subcard-surface rounded-xl p-4 space-y-3" id="q-box-${idx}">
+          <p class="font-semibold text-sm">${idx + 1}. ${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${item.opts.map((opt, oIdx) => `
+              <button onclick="checkAnswer(${idx}, ${oIdx}, this)" class="text-left text-xs sm:text-sm p-3 rounded-xl border transition cursor-pointer" style="background-color: var(--bg-card); border-color: var(--border-main); color: var(--text-primary);">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answeredSet.has(qIdx)) return;
+      answeredSet.add(qIdx);
+      const correct = QUIZ_DATA[qIdx].ans === oIdx;
+      if (correct) {
+        quizScore++;
+        btn.style.backgroundColor = '#dcfce7';
+        btn.style.borderColor = '#16a34a';
+        btn.style.color = '#14532d';
+        if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 55, origin: { y: 0.7 } });
+      } else {
+        btn.style.backgroundColor = '#fee2e2';
+        btn.style.borderColor = '#dc2626';
+        btn.style.color = '#7f1d1d';
+      }
+      document.getElementById('quiz-score').textContent = 'Score: ' + quizScore + ' / ' + QUIZ_DATA.length;
+    }
+
+    function renderQuestions() {
+      const grid = document.getElementById('questions-grid');
+      grid.innerHTML = LESSON_QUESTIONS.map((item, i) => `
+        <div class="subcard-surface rounded-xl p-4 space-y-2">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded" style="background-color: var(--accent-bg); color: var(--accent-text);">${i + 1}. ${item.tag}</span>
+          <p class="text-sm leading-relaxed font-medium">${item.q}</p>
+        </div>
+      `).join('');
+    }
+
+    function initTooltips() {
+      if (typeof tippy !== 'function') return;
+      const map = Object.fromEntries(VOCAB_LIST.map(v => [v.key, v]));
+      document.querySelectorAll('.vocab-pill').forEach(el => {
+        const v = map[el.getAttribute('data-vkey')];
+        if (!v) return;
+        el.addEventListener('click', () => speakText(v.word));
+        tippy(el, {
+          theme: 'space-study',
+          animation: 'shift-away',
+          allowHTML: true,
+          interactive: true,
+          content: `
+            <div class="p-1.5 space-y-1 max-w-xs">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-violet-300 text-sm">${v.word}</strong>
+                <span class="text-xs font-mono text-slate-300">${v.ipa}</span>
+              </div>
+              <p class="text-xs text-violet-200" dir="rtl">${v.ar}</p>
+              <p class="text-xs text-slate-200 leading-snug">${v.def}</p>
+              <p class="text-[11px] text-slate-400 pt-0.5">Click word to hear pronunciation</p>
+            </div>
+          `
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderVocabCards();
+        renderQuiz();
+        renderQuestions();
+        initTooltips();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
